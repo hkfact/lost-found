@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     padding: 16,
-    backgroundColor: "#f3f4f6",
+    backgroundColor: "#bebebe",
   },
   count: {
     color: "#6b7280",
@@ -84,10 +84,10 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   input: {
-    backgroundColor: "#ffffff",
+    backgroundColor: "#d1d1d1",
     borderWidth: 1,
     borderColor: "#d1d5db",
-    borderRadius: 8,
+    borderRadius: 12,
     padding: 12,
     fontSize: 16,
   },
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   buttonDisabled: {
-    opacity: 0.4,
+    opacity: 0.6,
   },
   buttonText: {
     color: "#ffffff",
