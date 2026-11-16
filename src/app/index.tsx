@@ -1,68 +1,48 @@
 import ItemCard from "@/components/ItemCard";
-import { Item } from "@/types";
-import { useState } from "react";
+import { useItems } from "@/context/ItemsContext";
+import { Link } from "expo-router";
 import {
   FlatList,
+  Platform,
   Pressable,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from "react-native";
-const STARTER_ITEMS: Item[] = [
-  { id: "1", title: "Blue water bottle", place: "Library, 2nd floor" },
-  { id: "2", title: "Student card", place: "Cafeteria" },
-  { id: "3", title: "USB-C charger", place: "Room B12" },
-];
 export default function Index() {
-  const [items, setItems] = useState<Item[]>(STARTER_ITEMS);
-  const [title, setTitle] = useState("");
-  const [place, setPlace] = useState("");
-  const canAdd = title.trim() !== "" && place.trim() !== "";
-  function addItem() {
-    if (!canAdd) return;
-    const newItem: Item = {
-      id: Date.now().toString(),
-      title: title.trim(),
-      place: place.trim(),
-    };
-    setItems([newItem, ...items]);
-    setTitle("");
-    setPlace("");
-  }
+  const { items } = useItems();
+  const waiting = items.filter((item) => !item.claimed).length;
   return (
     <View style={styles.screen}>
-      <Text style={styles.count}>{items.length} items reported</Text>
-      <View style={styles.form}>
-        <TextInput
-          style={styles.input}
-          placeholder="What did you find?"
-          value={title}
-          onChangeText={setTitle}
-        />
-        <TextInput
-          style={styles.input}
-          placeholder="Where?"
-          value={place}
-          onChangeText={setPlace}
-        />
-        <Pressable
-          style={[styles.button, !canAdd && styles.buttonDisabled]}
-          onPress={addItem}
-          disabled={!canAdd}
-        >
-          <Text style={styles.buttonText}>Add item</Text>
+      <Text style={styles.count}>
+        {items.length} items reported · {waiting} still waiting for their owner
+      </Text>
+      <Link href="/add" asChild>
+        <Pressable style={styles.button}>
+          <Text style={styles.buttonText}>+ Report an item</Text>
         </Pressable>
-      </View>
+      </Link>
       <FlatList
         data={items}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <ItemCard title={item.title} place={item.place} />
+          <Link
+            href={{ pathname: "/item/[id]", params: { id: item.id } }}
+            asChild
+          >
+            <Pressable>
+              <ItemCard
+                title={item.title}
+                place={item.place}
+                claimed={item.claimed}
+              />
+            </Pressable>
+          </Link>
         )}
         ItemSeparatorComponent={Separator}
         ListEmptyComponent={<Text>Nothing reported yet.</Text>}
       />
+      <Text style={styles.footer}>Running on {Platform.OS}</Text>
     </View>
   );
 }
@@ -73,32 +53,19 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     padding: 16,
-    backgroundColor: "#bebebe",
+    backgroundColor: "#f3f4f6",
   },
   count: {
     color: "#6b7280",
     marginBottom: 12,
-  },
-  form: {
-    gap: 8,
-    marginBottom: 16,
-  },
-  input: {
-    backgroundColor: "#d1d1d1",
-    borderWidth: 1,
-    borderColor: "#d1d5db",
-    borderRadius: 12,
-    padding: 12,
-    fontSize: 16,
   },
   button: {
     backgroundColor: "#2563eb",
     borderRadius: 8,
     padding: 14,
     alignItems: "center",
-  },
-  buttonDisabled: {
-    opacity: 0.6,
+
+    marginBottom: 16,
   },
   buttonText: {
     color: "#ffffff",
@@ -107,5 +74,10 @@ const styles = StyleSheet.create({
   },
   separator: {
     height: 10,
+  },
+  footer: {
+    textAlign: "center",
+    color: "#9ca3af",
+    paddingTop: 8,
   },
 });
