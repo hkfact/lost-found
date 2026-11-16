@@ -10,8 +10,15 @@ import {
   View,
 } from "react-native";
 export default function Index() {
-  const { items } = useItems();
+  const { items, loaded } = useItems();
   const waiting = items.filter((item) => !item.claimed).length;
+  if (!loaded) {
+    return (
+      <View style={styles.screen}>
+        <Text>Loading...</Text>
+      </View>
+    );
+  }
   return (
     <View style={styles.screen}>
       <Text style={styles.count}>
