@@ -82,3 +82,6 @@ Q5. Latitude: 36.8178 - Longitude: 10.1656
 
 Q6. The share sheet offers apps that accept text (messaging, email, copy...).
 Without a location, latitude is undefined, so the check item.latitude !== undefined hides the map link.
+
+Q7. The app shows the alert "Location access was refused." instead of crashing.
+It is handled by the check "if (status !== 'granted')" with an Alert and a return in useMyLocation().
