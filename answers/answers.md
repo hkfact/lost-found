@@ -77,3 +77,5 @@ Q3. result.canceled is true, and no photo is returned.
 
 Q4. The camera accesses a sensor, so the user must give consent first.
 The gallery picker is a system screen where the user chooses, so the app only gets that one file.
+
+Q5. Latitude: 36.8178 - Longitude: 10.1656
