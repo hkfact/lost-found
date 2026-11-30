@@ -79,3 +79,6 @@ Q4. The camera accesses a sensor, so the user must give consent first.
 The gallery picker is a system screen where the user chooses, so the app only gets that one file.
 
 Q5. Latitude: 36.8178 - Longitude: 10.1656
+
+Q6. The share sheet offers apps that accept text (messaging, email, copy...).
+Without a location, latitude is undefined, so the check item.latitude !== undefined hides the map link.
