@@ -78,10 +78,17 @@ Q3. result.canceled is true, and no photo is returned.
 Q4. The camera accesses a sensor, so the user must give consent first.
 The gallery picker is a system screen where the user chooses, so the app only gets that one file.
 
-Q5. Latitude: 36.8178 - Longitude: 10.1656
+Q5. The first number is the latitude, the second is the longitude.
+Write yours here (example: 37.42200, -122.08400).
 
 Q6. The share sheet offers apps that accept text (messaging, email, copy...).
 Without a location, latitude is undefined, so the check item.latitude !== undefined hides the map link.
 
 Q7. The app shows the alert "Location access was refused." instead of crashing.
 It is handled by the check "if (status !== 'granted')" with an Alert and a return in useMyLocation().
+
+Final questions
+
+1. npx expo install picks versions compatible with your Expo SDK; npm install takes the latest, which may not match.
+2. Camera and location are private data, so the system forces the app to ask and lets the user refuse.
+3. Push notifications/background tasks, and native integration (share sheet, opening the maps app).
